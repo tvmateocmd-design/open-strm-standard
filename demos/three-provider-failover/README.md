@@ -1,5 +1,11 @@
 # Three-provider VOD failover prototype
 
+## Current implementation: v3
+
+Use the [v3 manifest gateway](gateway-v3-manifest/README.md) for the latest source and startup instructions. It reads provider locations, retrieval order, and the media inventory from `asset.open-strm.json`. Its 20 local tests include manifest validation and routing a second synthetic asset. The code below and the existing playback evidence remain the historical v2 baseline.
+
+## v2 baseline
+
 This is the verified v2 baseline developed before the Eternal sprint. It packages the founder's working Windows backup without changing gateway runtime behavior. The test transport fixture was updated to recognize the configured provider origins instead of an obsolete Lighthouse hostname.
 
 ## What it demonstrates

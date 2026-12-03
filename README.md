@@ -2,17 +2,19 @@
 
 RelayStream is an open-source framework for decentralized media coordination, storage orchestration, metadata indexing, and media discovery.
 
-## Verified prototype milestone — November 2026
+## Current gateway: v3 manifest prototype
 
-The [three-provider failover demo](demos/three-provider-failover/README.md) now includes the working Node.js gateway, Windows launcher, browser dashboard, integrity inventory, automated tests, and exported playback evidence.
+The [v3 manifest gateway](demos/three-provider-failover/gateway-v3-manifest/README.md) is the latest gateway implementation in this repository, synchronized from the November 23, 2026 source snapshot on December 3, 2026. It loads asset identity, provider locations, retrieval order, and the object integrity inventory from `asset.open-strm.json`.
 
 - One playback URL routes VOD retrieval across **Sia → Storj → Lighthouse**.
-- All 15 media objects are checked against saved SHA-256 hashes before delivery.
-- Two recorded Windows runs completed sequential gateway-simulated outages with no browser-recorded stalls. These are controlled demonstrations, not network-wide outage tests or production guarantees.
-- Separately, live HLS delivery was demonstrated on desktop and Android Chrome over cellular using FFmpeg, a Python server, and Cloudflare Tunnel. That live pipeline is separate from this VOD gateway; its private feed credentials and broadcast recordings are not included here.
-- Solana rights coordination and a reusable Open-STRM-driven gateway remain development work. The failover demo performs no blockchain transactions.
+- Every upstream media object is checked against its configured byte length and SHA-256 hash before delivery.
+- Manifest validation restricts object paths and keeps Sia credentials at the local renterd origin. A second synthetic asset demonstrates different segment names and provider locations without changing gateway code.
+- The v3 suite has 20 local automated tests; the retained v2 baseline has 16. Run both from the repository root with `npm test` on Node.js 24+, without installing dependencies.
+- This remains a local, single-asset VOD prototype using a draft gateway manifest profile. It is not a production service or a finalized Open-STRM standard. Solana rights integration remains separate development work; the gateway performs no blockchain transactions.
 
-This code predates the Eternal sprint and is documented as its starting baseline. See the [evidence and limitations](demos/three-provider-failover/evidence/README.md).
+The [v2 baseline](demos/three-provider-failover/README.md#v2-baseline) and its [historical playback evidence](demos/three-provider-failover/evidence/README.md) are retained. Two recorded Windows runs completed sequential gateway-simulated outages with no browser-recorded stalls; those records describe v2, not new v3 playback verification. The separate live HLS pipeline previously demonstrated on desktop and Android Chrome is not this VOD gateway.
+
+See the [v3 validation record](demos/three-provider-failover/gateway-v3-manifest/VALIDATION.md) for source provenance and the limits of the December 3 checks.
 
 ## Overview
 

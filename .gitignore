@@ -11,3 +11,8 @@ node_modules/
 *.m3u8
 *.mp4
 *.zip
+
+# Local signer used by mint_key.js; never publish private keys
+architect.json
+# Editor/PowerShell source backups
+*.backup-*
